@@ -1,0 +1,7 @@
+{
+  "startedAt": "2026-08-06T16:05:53Z",
+  "completedAt": "2026-08-06T16:06:09Z",
+  "preRunIdleSeconds": 1,
+  "testUsers": "synthetic approved-domain Cognito users removed after execution",
+  "credentials": "generated in memory and not preserved"
+}

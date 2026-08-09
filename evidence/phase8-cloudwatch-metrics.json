@@ -1,0 +1,219 @@
+{
+    "MetricDataResults": [
+        {
+            "Id": "api_latency",
+            "Label": "AWS/ApiGateway serverless-task-manager-dev-api dev Latency",
+            "Timestamps": [
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                997.4704525518033,
+                305.0290259661574
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "api_5xx",
+            "Label": "AWS/ApiGateway serverless-task-manager-dev-api dev 5XXError",
+            "Timestamps": [
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                0.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "task_duration",
+            "Label": "AWS/Lambda serverless-task-manager-dev-task-api Duration",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                541.0767692689234,
+                545.7929868257824
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "task_errors",
+            "Label": "AWS/Lambda serverless-task-manager-dev-task-api Errors",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                0.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "task_throttles",
+            "Label": "AWS/Lambda serverless-task-manager-dev-task-api Throttles",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                0.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "task_concurrency",
+            "Label": "AWS/Lambda serverless-task-manager-dev-task-api ConcurrentExecutions",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                1.0,
+                4.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "tasks_batch_get_latency",
+            "Label": "AWS/DynamoDB BatchGetItem serverless-task-manager-dev-tasks SuccessfulRequestLatency",
+            "Timestamps": [
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                2.545
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "tasks_read_capacity",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-tasks ConsumedReadCapacityUnits",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                8.5,
+                2.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "tasks_read_throttles",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-tasks ReadThrottleEvents",
+            "Timestamps": [],
+            "Values": [],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "tasks_write_capacity",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-tasks ConsumedWriteCapacityUnits",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                5.0,
+                6.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "tasks_write_throttles",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-tasks WriteThrottleEvents",
+            "Timestamps": [],
+            "Values": [],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "assignments_query_latency",
+            "Label": "AWS/DynamoDB Query serverless-task-manager-dev-assignments SuccessfulRequestLatency",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                34.347582654870564,
+                34.50835392020857,
+                36.017980803138464
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "assignments_read_capacity",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-assignments ConsumedReadCapacityUnits",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                9.0,
+                3.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "assignments_read_throttles",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-assignments ReadThrottleEvents",
+            "Timestamps": [],
+            "Values": [],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "assignments_write_capacity",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-assignments ConsumedWriteCapacityUnits",
+            "Timestamps": [
+                "2026-08-06T18:05:00+02:00",
+                "2026-08-06T18:06:00+02:00",
+                "2026-08-06T18:07:00+02:00"
+            ],
+            "Values": [
+                0.0,
+                2.0,
+                1.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "assignments_write_throttles",
+            "Label": "AWS/DynamoDB serverless-task-manager-dev-assignments WriteThrottleEvents",
+            "Timestamps": [],
+            "Values": [],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "assignment_iterator_age",
+            "Label": "AWS/Lambda serverless-task-manager-dev-assignment-notifier IteratorAge",
+            "Timestamps": [
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                6272.0
+            ],
+            "StatusCode": "Complete"
+        },
+        {
+            "Id": "status_iterator_age",
+            "Label": "AWS/Lambda serverless-task-manager-dev-status-notifier IteratorAge",
+            "Timestamps": [
+                "2026-08-06T18:06:00+02:00"
+            ],
+            "Values": [
+                6324.0
+            ],
+            "StatusCode": "Complete"
+        }
+    ],
+    "Messages": []
+}

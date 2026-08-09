@@ -1,0 +1,3 @@
+export type AppConfig = { region: string; userPoolId: string; clientId: string; apiBaseUrl: string };
+function value(name: keyof ImportMetaEnv): string { return import.meta.env[name]?.trim() ?? ''; }
+export function readConfig(): AppConfig { const config = { region: value('VITE_AWS_REGION'), userPoolId: value('VITE_COGNITO_USER_POOL_ID'), clientId: value('VITE_COGNITO_CLIENT_ID'), apiBaseUrl: value('VITE_API_BASE_URL').replace(/\/$/, '') }; const missing = Object.entries(config).filter(([, value]) => !value).map(([key]) => key); if (missing.length) throw new Error(`Application configuration is incomplete: ${missing.join(', ')}.`); if (!/^https:\/\//.test(config.apiBaseUrl)) throw new Error('VITE_API_BASE_URL must use HTTPS.'); return config; }

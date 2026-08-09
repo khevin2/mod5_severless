@@ -1,0 +1,117 @@
+{
+  "api_gateway_authorizer_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "aleydy"
+  },
+  "assignments_table": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "arn": "string",
+        "name": "string",
+        "stream_arn": "string"
+      }
+    ],
+    "value": {
+      "arn": "arn:aws:dynamodb:eu-north-1:REDACTED_ACCOUNT_ID:table/serverless-task-manager-dev-assignments",
+      "name": "serverless-task-manager-dev-assignments",
+      "stream_arn": "arn:aws:dynamodb:eu-north-1:REDACTED_ACCOUNT_ID:table/serverless-task-manager-dev-assignments/stream/2026-08-06T08:30:41.884"
+    }
+  },
+  "aws_region": {
+    "sensitive": false,
+    "type": "string",
+    "value": "eu-north-1"
+  },
+  "cognito": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "client_id": "string",
+        "user_pool_id": "string"
+      }
+    ],
+    "value": {
+      "client_id": "s7v4n8bb0nspju8r7aql6g2v0",
+      "user_pool_id": "eu-north-1_stHhpkRdU"
+    }
+  },
+  "environment": {
+    "sensitive": false,
+    "type": "string",
+    "value": "dev"
+  },
+  "lambda_log_group_names": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "assignment-notifier": "string",
+        "post-confirmation": "string",
+        "pre-signup": "string",
+        "status-notifier": "string",
+        "task-api": "string"
+      }
+    ],
+    "value": {
+      "assignment-notifier": "/aws/lambda/serverless-task-manager-dev-assignment-notifier",
+      "post-confirmation": "/aws/lambda/serverless-task-manager-dev-post-confirmation",
+      "pre-signup": "/aws/lambda/serverless-task-manager-dev-pre-signup",
+      "status-notifier": "/aws/lambda/serverless-task-manager-dev-status-notifier",
+      "task-api": "/aws/lambda/serverless-task-manager-dev-task-api"
+    }
+  },
+  "lambda_role_arns": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "assignment-notifier": "string",
+        "post-confirmation": "string",
+        "pre-signup": "string",
+        "status-notifier": "string",
+        "task-api": "string"
+      }
+    ],
+    "value": {
+      "assignment-notifier": "arn:aws:iam::REDACTED_ACCOUNT_ID:role/serverless-task-manager-dev-assignment-notifier",
+      "post-confirmation": "arn:aws:iam::REDACTED_ACCOUNT_ID:role/serverless-task-manager-dev-post-confirmation",
+      "pre-signup": "arn:aws:iam::REDACTED_ACCOUNT_ID:role/serverless-task-manager-dev-pre-signup",
+      "status-notifier": "arn:aws:iam::REDACTED_ACCOUNT_ID:role/serverless-task-manager-dev-status-notifier",
+      "task-api": "arn:aws:iam::REDACTED_ACCOUNT_ID:role/serverless-task-manager-dev-task-api"
+    }
+  },
+  "notification_idempotency_table": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "arn": "string",
+        "name": "string"
+      }
+    ],
+    "value": {
+      "arn": "arn:aws:dynamodb:eu-north-1:REDACTED_ACCOUNT_ID:table/serverless-task-manager-dev-notification-idempotency",
+      "name": "serverless-task-manager-dev-notification-idempotency"
+    }
+  },
+  "tasks_table": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "arn": "string",
+        "name": "string",
+        "stream_arn": "string"
+      }
+    ],
+    "value": {
+      "arn": "arn:aws:dynamodb:eu-north-1:REDACTED_ACCOUNT_ID:table/serverless-task-manager-dev-tasks",
+      "name": "serverless-task-manager-dev-tasks",
+      "stream_arn": "arn:aws:dynamodb:eu-north-1:REDACTED_ACCOUNT_ID:table/serverless-task-manager-dev-tasks/stream/2026-08-06T08:30:41.246"
+    }
+  }
+}

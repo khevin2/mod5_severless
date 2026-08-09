@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-08-06",
+  "function": "assignment notifier",
+  "scenario": "synthetic DynamoDB stream record with an SES sandbox delivery failure",
+  "expectedItemIdentifier": "DynamoDB SequenceNumber",
+  "result": "PASS"
+}

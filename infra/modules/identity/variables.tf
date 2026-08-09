@@ -1,0 +1,9 @@
+variable "user_pool_name" { type = string }
+variable "pre_signup_function_name" { type = string }
+variable "pre_signup_role_arn" { type = string }
+variable "post_confirmation_function_name" { type = string }
+variable "post_confirmation_role_arn" { type = string }
+variable "post_confirmation_role_name" { type = string }
+variable "pre_signup_source_dir" { type = string }
+variable "post_confirmation_source_dir" { type = string }
+variable "tags" { type = map(string) }

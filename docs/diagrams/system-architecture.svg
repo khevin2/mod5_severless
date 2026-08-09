@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Serverless Task Management System architecture</title>
+  <desc id="description">Admin and Member users access a React application. Cognito authenticates them, API Gateway validates tokens, Lambda authorizes requests, DynamoDB stores tasks and assignments, and stream-triggered Lambda processors send observable idempotent email through SES with SQS failure retention.</desc>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#315ca8"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7a5bb5"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2e8b67"/></marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d87816"/></marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b14c4c"/></marker>
+    <style>
+      .title { font: 700 29px Arial, sans-serif; fill: #172033; }
+      .subtitle { font: 15px Arial, sans-serif; fill: #526176; }
+      .boundary-label { font: 700 13px Arial, sans-serif; letter-spacing: .8px; }
+      .node-title { font: 700 16px Arial, sans-serif; fill: #172033; text-anchor: middle; }
+      .node-detail { font: 13px Arial, sans-serif; fill: #526176; text-anchor: middle; }
+      .edge-label { font: 12px Arial, sans-serif; fill: #526176; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+      .footer { font: italic 14px Arial, sans-serif; fill: #526176; text-anchor: middle; }
+      .edge { fill: none; stroke-width: 2.4; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="40" y="58" class="title">Serverless Task Management System</text>
+  <text x="40" y="88" class="subtitle">Authenticated requests, committed data events, and observable email delivery</text>
+
+  <rect x="40" y="120" width="255" height="440" rx="18" fill="#f7f9fc" stroke="#9aa8ba" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="58" y="148" class="boundary-label" fill="#526176">PUBLIC BROWSER</text>
+  <rect x="330" y="120" width="1225" height="650" rx="18" fill="#f7faff" stroke="#6b8fd6" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="350" y="148" class="boundary-label" fill="#315ca8">ASSIGNED AWS SANDBOX - eu-north-1</text>
+
+  <!-- Edges are behind nodes for readability. -->
+  <path d="M167 272 V395" class="edge" stroke="#5e6c84" marker-end="url(#arrowBlue)"/>
+  <text x="200" y="337" class="edge-label">Use application</text>
+  <path d="M262 425 H325 Q350 425 350 400 V240 Q350 221 390 221" class="edge" stroke="#7a5bb5" marker-start="url(#arrowPurple)" marker-end="url(#arrowPurple)"/>
+  <text x="363" y="327" class="edge-label" transform="rotate(-90 363 327)">Signup / login / tokens</text>
+  <path d="M262 455 H640 Q660 455 660 430 V245 Q660 221 680 221" class="edge" stroke="#315ca8" marker-end="url(#arrowBlue)"/>
+  <text x="555" y="444" class="edge-label">Bearer ID token</text>
+  <path d="M620 202 H680" class="edge" stroke="#7a5bb5" stroke-dasharray="7 6" marker-end="url(#arrowPurple)"/>
+  <text x="650" y="190" class="edge-label">Validate token</text>
+  <path d="M935 221 H1000" class="edge" stroke="#315ca8" marker-end="url(#arrowBlue)"/>
+  <text x="968" y="207" class="edge-label">Claims</text>
+  <path d="M1140 267 V320 Q1140 340 1175 340 V365" class="edge" stroke="#2e8b67" marker-end="url(#arrowGreen)"/>
+  <text x="1235" y="325" class="edge-label">Conditional reads / writes</text>
+  <path d="M1080 267 V315 Q1080 330 855 330 V365" class="edge" stroke="#2e8b67" marker-end="url(#arrowGreen)"/>
+  <text x="955" y="318" class="edge-label">Assignments</text>
+  <path d="M855 457 V505 Q855 530 890 530 V555" class="edge" stroke="#d87816" marker-end="url(#arrowOrange)"/>
+  <text x="815" y="505" class="edge-label">INSERT stream</text>
+  <path d="M1175 457 V510 Q1175 530 965 530 V555" class="edge" stroke="#d87816" marker-end="url(#arrowOrange)"/>
+  <text x="1135" y="505" class="edge-label">Status-change stream</text>
+  <path d="M690 601 H785" class="edge" stroke="#2e8b67" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <text x="737" y="587" class="edge-label">Claim per recipient</text>
+  <path d="M1070 601 H1190" class="edge" stroke="#7a5bb5" marker-end="url(#arrowPurple)"/>
+  <text x="1130" y="587" class="edge-label">Send</text>
+  <path d="M900 647 V690" class="edge" stroke="#b14c4c" stroke-dasharray="7 6" marker-end="url(#arrowRed)"/>
+  <text x="980" y="674" class="edge-label">After bounded retries</text>
+  <path d="M1240 267 V675 Q1240 690 1250 690" class="edge" stroke="#5e6c84" stroke-dasharray="7 6" marker-end="url(#arrowBlue)"/>
+  <text x="1275" y="470" class="edge-label" transform="rotate(90 1275 470)">Logs / metrics / traces</text>
+  <path d="M980 721 H1110" class="edge" stroke="#b14c4c" stroke-dasharray="7 6" marker-end="url(#arrowRed)"/>
+  <text x="1045" y="708" class="edge-label">Alarm</text>
+
+  <!-- Browser nodes -->
+  <g><rect x="72" y="190" width="190" height="82" rx="14" fill="#fff" stroke="#6d7d91" stroke-width="2"/><text x="167" y="225" class="node-title">Admin / Member</text><text x="167" y="249" class="node-detail">Browser user</text></g>
+  <g><rect x="72" y="395" width="190" height="92" rx="14" fill="#eaf2ff" stroke="#315ca8" stroke-width="2"/><text x="167" y="435" class="node-title">React SPA</text><text x="167" y="460" class="node-detail">Amplify Hosting</text></g>
+
+  <!-- Synchronous AWS path -->
+  <g><rect x="390" y="175" width="230" height="92" rx="14" fill="#f2ecff" stroke="#7a5bb5" stroke-width="2"/><text x="505" y="215" class="node-title">Amazon Cognito</text><text x="505" y="240" class="node-detail">Signup, verification, groups</text></g>
+  <g><rect x="680" y="175" width="255" height="92" rx="14" fill="#eaf2ff" stroke="#315ca8" stroke-width="2"/><text x="807.5" y="215" class="node-title">API Gateway REST API</text><text x="807.5" y="240" class="node-detail">Cognito authorizer + throttling</text></g>
+  <g><rect x="1000" y="175" width="280" height="92" rx="14" fill="#fff2df" stroke="#d87816" stroke-width="2"/><text x="1140" y="215" class="node-title">API Lambda handlers</text><text x="1140" y="240" class="node-detail">Claims, RBAC, validation, conditions</text></g>
+
+  <!-- Data and events -->
+  <g><rect x="730" y="365" width="250" height="92" rx="14" fill="#e7f7f0" stroke="#2e8b67" stroke-width="2"/><text x="855" y="405" class="node-title">Assignments</text><text x="855" y="430" class="node-detail">DynamoDB + MemberTasks GSI</text></g>
+  <g><rect x="1050" y="365" width="250" height="92" rx="14" fill="#e7f7f0" stroke="#2e8b67" stroke-width="2"/><text x="1175" y="405" class="node-title">Tasks</text><text x="1175" y="430" class="node-detail">DynamoDB + version conditions</text></g>
+  <g><rect x="470" y="555" width="220" height="92" rx="14" fill="#e7f7f0" stroke="#2e8b67" stroke-width="2"/><text x="580" y="595" class="node-title">Idempotency</text><text x="580" y="620" class="node-detail">DynamoDB claims + TTL</text></g>
+  <g><rect x="785" y="555" width="285" height="92" rx="14" fill="#fff2df" stroke="#d87816" stroke-width="2"/><text x="927.5" y="595" class="node-title">Notification Lambdas</text><text x="927.5" y="620" class="node-detail">Filter, resolve, deduplicate, retry</text></g>
+  <g><rect x="1190" y="555" width="205" height="92" rx="14" fill="#f2ecff" stroke="#7a5bb5" stroke-width="2"/><text x="1292.5" y="595" class="node-title">Amazon SES</text><text x="1292.5" y="620" class="node-detail">Email delivery</text></g>
+  <g><rect x="735" y="690" width="245" height="62" rx="14" fill="#fff0f0" stroke="#b14c4c" stroke-width="2"/><text x="857.5" y="716" class="node-title">SQS failure queue</text><text x="857.5" y="738" class="node-detail">Terminal records - 14 days</text></g>
+  <g><rect x="1110" y="690" width="285" height="62" rx="14" fill="#eef1f5" stroke="#5e6c84" stroke-width="2"/><text x="1252.5" y="716" class="node-title">CloudWatch + X-Ray</text><text x="1252.5" y="738" class="node-detail">Logs, metrics, traces, alarms</text></g>
+
+  <text x="800" y="840" class="footer">Security boundary: API Gateway authentication + Lambda authorization | No VPC, NAT gateway, or always-on server</text>
+</svg>
+

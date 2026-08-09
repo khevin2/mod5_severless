@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-08-06T16:05:53.512Z",
+  "completedAt": "2026-08-06T16:06:01.294Z",
+  "target": "/v1/tasks",
+  "safety": {
+    "method": "GET",
+    "requestLimit": 100,
+    "concurrencyLimit": 10,
+    "note": "The workload performs no writes and sends no notifications."
+  },
+  "coldCandidate": {
+    "idleSecondsClaimed": 1,
+    "result": {
+      "label": "cold-candidate",
+      "requestId": "cb1d437f-46b5-49ca-932d-fac5b14719fd",
+      "durationMs": 1957,
+      "statusCode": 200
+    },
+    "note": "This is a cold-start candidate only. Confirm initialization duration from the matching Lambda REPORT log or CloudWatch metric window."
+  },
+  "warm": {
+    "requests": 10,
+    "failures": 0,
+    "statusCounts": {
+      "200": 10
+    },
+    "latencyMs": {
+      "min": 218,
+      "p50": 244,
+      "p95": 657,
+      "max": 657
+    }
+  },
+  "concurrent": {
+    "configuredConcurrency": 5,
+    "requests": 20,
+    "failures": 0,
+    "statusCounts": {
+      "200": 20
+    },
+    "latencyMs": {
+      "min": 208,
+      "p50": 249,
+      "p95": 1123,
+      "max": 1151
+    }
+  }
+}

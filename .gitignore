@@ -1,0 +1,57 @@
+# Terraform working data and generated plans
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+*.plan
+crash.log
+crash.*.log
+.terraform.tfstate.lock.info
+terraform.tfvars
+infra/backend.hcl
+infra/.build/
+*.auto.tfvars
+!*.tfvars.example
+
+# Local credentials and certificates
+.aws/
+credentials
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.turbo/
+
+# Test, tool, and runtime output
+*.log
+logs/
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.aws-sam/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary local review artifacts
+.tmp*/
+tmp/
+

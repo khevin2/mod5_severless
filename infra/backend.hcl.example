@@ -1,0 +1,8 @@
+# Generated from: cd infra/backend && terraform output -raw main_backend_hcl
+bucket         = "REPLACE_WITH_BOOTSTRAP_OUTPUT"
+key            = "serverless-task-manager/dev/terraform.tfstate"
+region         = "eu-north-1"
+dynamodb_table = "REPLACE_WITH_BOOTSTRAP_OUTPUT"
+encrypt        = true
+
+# Keep the copied backend.hcl local; it is intentionally ignored by Git.

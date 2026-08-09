@@ -1,0 +1,20 @@
+PASS missing token rejected
+PASS invalid token rejected
+PASS approved CORS preflight
+PASS unapproved CORS origin rejected
+PASS Admin creates task
+PASS Admin creates unassigned task
+PASS Member cannot read unassigned task
+PASS Admin updates task metadata
+PASS Admin assigns Member
+PASS duplicate assignment rejected
+PASS nonexistent assignee rejected
+PASS Member lists assigned tasks
+PASS Member list contains only assigned integration task
+PASS Member reads assigned task
+PASS invalid status transition rejected
+PASS assigned Member updates status
+PASS stale task update rejected
+PASS Member cannot close task
+PASS Admin closes task
+Phase 4 deployed integration checks passed.

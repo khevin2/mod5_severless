@@ -1,0 +1,112 @@
+<mxfile host="app.diagrams.net" modified="2026-08-05T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="serverless-task-manager" name="System Architecture">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Serverless Task Management System" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="700" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Authenticated requests, committed data events, and observable email delivery" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#526176;" vertex="1" parent="1">
+          <mxGeometry x="40" y="67" width="800" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="browserBoundary" value="PUBLIC BROWSER" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;strokeWidth=2;strokeColor=#9AA8BA;fillColor=#F7F9FC;verticalAlign=top;align=left;spacingTop=12;spacingLeft=16;fontSize=13;fontStyle=1;fontColor=#526176;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="255" height="440" as="geometry"/>
+        </mxCell>
+        <mxCell id="awsBoundary" value="ASSIGNED AWS SANDBOX - eu-north-1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 6;strokeWidth=2;strokeColor=#6B8FD6;fillColor=#F7FAFF;verticalAlign=top;align=left;spacingTop=12;spacingLeft=16;fontSize=13;fontStyle=1;fontColor=#315CA8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="120" width="1225" height="650" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users" value="&lt;b&gt;Admin / Member&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Browser user&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#6D7D91;fillColor=#FFFFFF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="72" y="190" width="190" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="spa" value="&lt;b&gt;React SPA&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Amplify Hosting&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#315CA8;fillColor=#EAF2FF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="72" y="395" width="190" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cognito" value="&lt;b&gt;Amazon Cognito&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Signup, verification, groups&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#7A5BB5;fillColor=#F2ECFF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="390" y="175" width="230" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;API Gateway REST API&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Cognito authorizer + throttling&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#315CA8;fillColor=#EAF2FF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="680" y="175" width="255" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="apiLambda" value="&lt;b&gt;API Lambda handlers&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Claims, RBAC, validation, conditions&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#D87816;fillColor=#FFF2DF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="175" width="280" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="assignments" value="&lt;b&gt;Assignments&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;DynamoDB + MemberTasks GSI&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#2E8B67;fillColor=#E7F7F0;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="730" y="365" width="250" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="tasks" value="&lt;b&gt;Tasks&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;DynamoDB + version conditions&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#2E8B67;fillColor=#E7F7F0;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="365" width="250" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="idempotency" value="&lt;b&gt;Idempotency&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;DynamoDB claims + TTL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#2E8B67;fillColor=#E7F7F0;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="470" y="555" width="220" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="notificationLambda" value="&lt;b&gt;Notification Lambdas&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Filter, resolve, deduplicate, retry&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#D87816;fillColor=#FFF2DF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="785" y="555" width="285" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="ses" value="&lt;b&gt;Amazon SES&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Email delivery&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#7A5BB5;fillColor=#F2ECFF;fontSize=16;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="555" width="205" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="sqs" value="&lt;b&gt;SQS failure queue&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Terminal records - 14 days&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#B14C4C;fillColor=#FFF0F0;fontSize=15;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="735" y="690" width="245" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="observability" value="&lt;b&gt;CloudWatch + X-Ray&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#526176&quot;&gt;Logs, metrics, traces, alarms&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#5E6C84;fillColor=#EEF1F5;fontSize=15;fontColor=#172033;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="690" width="285" height="62" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="Use application" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#5E6C84;endArrow=block;endFill=1;fontSize=12;fontColor=#526176;" edge="1" parent="1" source="users" target="spa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Signup / login / tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#7A5BB5;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=12;fontColor=#526176;" edge="1" parent="1" source="spa" target="cognito">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Bearer ID token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#315CA8;endArrow=block;endFill=1;fontSize=12;fontColor=#315CA8;" edge="1" parent="1" source="spa" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Validate token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=2;strokeColor=#7A5BB5;endArrow=block;endFill=1;fontSize=12;fontColor=#526176;" edge="1" parent="1" source="cognito" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Verified claims" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#315CA8;endArrow=block;endFill=1;fontSize=12;fontColor=#315CA8;" edge="1" parent="1" source="api" target="apiLambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Conditional reads / writes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#2E8B67;endArrow=block;endFill=1;fontSize=12;fontColor=#2E8B67;" edge="1" parent="1" source="apiLambda" target="tasks">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="Assignments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#2E8B67;endArrow=block;endFill=1;fontSize=12;fontColor=#2E8B67;" edge="1" parent="1" source="apiLambda" target="assignments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="INSERT stream" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#D87816;endArrow=block;endFill=1;fontSize=12;fontColor=#D87816;" edge="1" parent="1" source="assignments" target="notificationLambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="Status-change stream" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#D87816;endArrow=block;endFill=1;fontSize=12;fontColor=#D87816;" edge="1" parent="1" source="tasks" target="notificationLambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="Claim per recipient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#2E8B67;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=12;fontColor=#2E8B67;" edge="1" parent="1" source="idempotency" target="notificationLambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="Send eligible recipients" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#7A5BB5;endArrow=block;endFill=1;fontSize=12;fontColor=#7A5BB5;" edge="1" parent="1" source="notificationLambda" target="ses">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="After bounded retries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=2;strokeColor=#B14C4C;endArrow=block;endFill=1;fontSize=12;fontColor=#B14C4C;" edge="1" parent="1" source="notificationLambda" target="sqs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" value="Logs / metrics / traces" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=2;strokeColor=#5E6C84;endArrow=block;endFill=1;fontSize=12;fontColor=#526176;" edge="1" parent="1" source="apiLambda" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e14" value="Alarm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=2;strokeColor=#B14C4C;endArrow=block;endFill=1;fontSize=12;fontColor=#B14C4C;" edge="1" parent="1" source="sqs" target="observability">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="footer" value="Security boundary: API Gateway authentication + Lambda authorization | No VPC, NAT gateway, or always-on server" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#526176;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="815" width="1240" height="35" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
