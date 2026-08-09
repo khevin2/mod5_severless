@@ -1,3 +1,40 @@
+data "aws_partition" "current" {}
+
+data "aws_iam_policy_document" "cloudwatch_assume_role" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["apigateway.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "cloudwatch" {
+  name               = "${var.name}-cloudwatch"
+  assume_role_policy = data.aws_iam_policy_document.cloudwatch_assume_role.json
+  tags               = var.tags
+}
+
+resource "aws_iam_role_policy_attachment" "cloudwatch" {
+  role       = aws_iam_role.cloudwatch.name
+  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+}
+
+resource "aws_api_gateway_account" "this" {
+  cloudwatch_role_arn = aws_iam_role.cloudwatch.arn
+
+  depends_on = [aws_iam_role_policy_attachment.cloudwatch]
+}
+
+resource "aws_cloudwatch_log_group" "access" {
+  name              = "/aws/apigateway/${var.name}-${var.stage_name}-access"
+  retention_in_days = var.log_retention_days
+  tags              = var.tags
+}
+
 resource "aws_api_gateway_rest_api" "this" {
   name        = var.name
   description = "Serverless Task Manager protected REST API."
@@ -157,15 +194,25 @@ resource "aws_api_gateway_deployment" "this" {
 
   triggers = {
     redeployment = sha1(jsonencode({
-      protected = [for integration in aws_api_gateway_integration.protected : integration.id]
-      cors      = [for integration in aws_api_gateway_integration.cors : integration.id]
-      lambda    = var.lambda_invoke_arn
+      protected   = [for integration in aws_api_gateway_integration.protected : integration.id]
+      cors        = [for integration in aws_api_gateway_integration.cors : integration.id]
+      lambda      = var.lambda_invoke_arn
+      cors_origin = var.cors_origin
+      gateway_responses = [
+        aws_api_gateway_gateway_response.default_4xx.id,
+        aws_api_gateway_gateway_response.default_5xx.id,
+      ]
     }))
   }
 
   lifecycle { create_before_destroy = true }
 
-  depends_on = [aws_api_gateway_integration.protected, aws_api_gateway_integration.cors]
+  depends_on = [
+    aws_api_gateway_integration.protected,
+    aws_api_gateway_integration.cors,
+    aws_api_gateway_gateway_response.default_4xx,
+    aws_api_gateway_gateway_response.default_5xx,
+  ]
 }
 
 resource "aws_api_gateway_stage" "this" {
@@ -173,5 +220,21 @@ resource "aws_api_gateway_stage" "this" {
   rest_api_id          = aws_api_gateway_rest_api.this.id
   stage_name           = var.stage_name
   xray_tracing_enabled = true
-  tags                 = var.tags
+
+  access_log_settings {
+    destination_arn = aws_cloudwatch_log_group.access.arn
+    format = jsonencode({
+      requestId         = "$context.requestId"
+      extendedRequestId = "$context.extendedRequestId"
+      sourceIp          = "$context.identity.sourceIp"
+      requestTime       = "$context.requestTime"
+      httpMethod        = "$context.httpMethod"
+      resourcePath      = "$context.resourcePath"
+      status            = "$context.status"
+      responseLength    = "$context.responseLength"
+    })
+  }
+
+  tags       = var.tags
+  depends_on = [aws_api_gateway_account.this]
 }

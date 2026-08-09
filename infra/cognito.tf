@@ -20,6 +20,7 @@ module "api_gateway" {
   lambda_invoke_arn    = aws_lambda_function.task_api.invoke_arn
   lambda_function_name = aws_lambda_function.task_api.function_name
   stage_name           = var.environment
-  cors_origin          = var.allowed_origins[0]
+  cors_origin          = module.frontend_app.branch_origin
+  log_retention_days   = var.log_retention_days
   tags                 = merge(local.common_tags, { Component = "api" })
 }

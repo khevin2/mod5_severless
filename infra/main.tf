@@ -55,6 +55,7 @@ module "notification_idempotency_table" {
   name                        = "${local.name_prefix}-notification-idempotency"
   hash_key                    = "idempotencyKey"
   ttl_attribute_name          = "expiresAt"
+  point_in_time_recovery      = true
   deletion_protection_enabled = var.enable_deletion_protection
   attributes = [
     { name = "idempotencyKey", type = "S" },

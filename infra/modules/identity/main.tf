@@ -39,19 +39,29 @@ resource "aws_lambda_function" "post_confirmation" {
 }
 
 resource "aws_lambda_permission" "allow_cognito_pre_signup" {
-  statement_id   = "AllowCognitoPreSignUp"
+  statement_id   = "AllowCognitoPreSignUpScoped"
   action         = "lambda:InvokeFunction"
   function_name  = aws_lambda_function.pre_signup.function_name
   principal      = "cognito-idp.amazonaws.com"
   source_account = data.aws_caller_identity.current.account_id
+  source_arn     = aws_cognito_user_pool.this.arn
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_lambda_permission" "allow_cognito_post_confirmation" {
-  statement_id   = "AllowCognitoPostConfirmation"
+  statement_id   = "AllowCognitoPostConfirmationScoped"
   action         = "lambda:InvokeFunction"
   function_name  = aws_lambda_function.post_confirmation.function_name
   principal      = "cognito-idp.amazonaws.com"
   source_account = data.aws_caller_identity.current.account_id
+  source_arn     = aws_cognito_user_pool.this.arn
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_cognito_user_pool" "this" {
@@ -76,10 +86,6 @@ resource "aws_cognito_user_pool" "this" {
     email_message        = "Your verification code is {####}."
   }
   tags = var.tags
-  depends_on = [
-    aws_lambda_permission.allow_cognito_pre_signup,
-    aws_lambda_permission.allow_cognito_post_confirmation,
-  ]
 }
 
 resource "aws_iam_role_policy" "post_confirmation_group_membership" {

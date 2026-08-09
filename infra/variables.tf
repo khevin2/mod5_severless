@@ -59,3 +59,32 @@ variable "allowed_origins" {
     error_message = "allowed_origins must contain exact HTTP(S) origins without paths and must not contain a wildcard."
   }
 }
+
+variable "amplify_branch_name" {
+  description = "Production branch name for Amplify Hosting."
+  type        = string
+  default     = "main"
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9._/-]+$", var.amplify_branch_name))
+    error_message = "amplify_branch_name contains unsupported characters."
+  }
+}
+
+variable "amplify_repository_url" {
+  description = "Git repository connected to Amplify Hosting for continuous deployment."
+  type        = string
+  default     = "https://github.com/khevin2/mod5_severless"
+
+  validation {
+    condition     = can(regex("^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(\\.git)?$", var.amplify_repository_url))
+    error_message = "amplify_repository_url must be an HTTPS GitHub repository URL."
+  }
+}
+
+variable "amplify_repository_access_token" {
+  description = "Ephemeral GitHub token used only when initially connecting the Amplify app; do not store it in tfvars files."
+  type        = string
+  sensitive   = true
+  default     = null
+}

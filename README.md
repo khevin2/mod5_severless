@@ -69,7 +69,8 @@ The following tooling and AWS capabilities are required:
 - Bash for the documented commands.
 - An SES sender identity verified in `eu-north-1`.
 - Two approved test email addresses under `amalitech.com` or `amalitechtraining.org` for the Admin and Member workflows.
-- `jq` for extracting Terraform JSON outputs in the commands below.
+- `jq` and GitHub CLI for extracting Terraform outputs and authorizing the initial Amplify repository connection.
+- Access to the configured GitHub repository through the AWS Amplify GitHub App.
 
 The deployment is constrained to `eu-north-1`. When SES sandbox restrictions apply, both sender and recipient identities must be verified before notification workflows can be validated.
 
@@ -141,6 +142,7 @@ Set the verified SES sender without writing the address to the repository:
 ```bash
 cd ..
 read -r -p "Verified SES sender: " SES_SENDER_EMAIL
+export TF_VAR_amplify_repository_access_token="$(gh auth token)"
 
 terraform fmt -check -recursive
 terraform init -input=false -backend-config=backend.hcl
@@ -156,6 +158,7 @@ Review the saved plan before applying it:
 ```bash
 terraform apply tfplan
 terraform output
+unset TF_VAR_amplify_repository_access_token
 ```
 
 Do not reuse an old plan after configuration, credentials, Region, or state changes. Create and review a new plan instead.
@@ -211,7 +214,35 @@ aws cognito-idp admin-list-groups-for-user \
 
 The Admin should belong to both `Admins` and `Members`; the second test user should belong only to `Members`.
 
-### 6. Configure and run the frontend locally
+### 6. Deploy the current frontend configuration to Amplify
+
+Terraform connects the Amplify app to the configured GitHub repository, manages the `main` branch, adds the Amplify origin to the API allowlist, and supplies the current API Gateway and Cognito values as branch environment variables. The checked-in [`amplify.yml`](amplify.yml) runs the frontend quality gates and production build from the `frontend/` application root.
+
+If an Amplify app and `main` branch were created manually before Terraform management, adopt them once before planning:
+
+```bash
+terraform import module.frontend_app.aws_amplify_app.this <existing-app-id>
+terraform import module.frontend_branch.aws_amplify_branch.this <existing-app-id>/main
+```
+
+The GitHub token is required only when the repository is connected for the first time. Supply it through `TF_VAR_amplify_repository_access_token`; never write it to a `.tfvars` file. After the reviewed Terraform apply, push changes to `main`:
+
+```bash
+git push origin main
+```
+
+Amplify automatically runs the repository build and atomically releases the `dist/` artifact. If an infrastructure-only change updates a build-time `VITE_*` value without a new commit, start a release build from the connected branch:
+
+```bash
+aws amplify start-job \
+  --app-id "$(terraform -chdir=infra output -raw amplify_app_id)" \
+  --branch-name "$(terraform -chdir=infra output -raw amplify_branch_name)" \
+  --job-type RELEASE
+```
+
+Inspect the synchronized values with `terraform -chdir=infra output` and monitor the build in Amplify Hosting before browser verification.
+
+### 7. Configure and run the frontend locally
 
 Copy the public configuration template:
 
@@ -237,7 +268,7 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173), sign in with either confirmed user, and verify the role-specific workflow. The default Terraform CORS configuration permits this local origin.
 
-### 7. Run the deployed integration checks
+### 8. Run the deployed integration checks
 
 The integration script verifies authentication failures, CORS, Admin/Member authorization, assignment visibility, duplicate protection, status transitions, stale-update rejection, and task closure.
 
@@ -364,7 +395,7 @@ Destroy only the resources represented by the reviewed plans and Terraform state
 ## Operational constraints
 
 - SES is in sandbox mode, so live email delivery is limited to verified identities.
-- Amplify hosting requires an approved repository connection or manual artifact deployment; the application can be reproduced locally against the deployed AWS backend without it.
+- Amplify uses a Terraform-managed GitHub connection, branch environment variables, and the checked-in build specification. The one-time repository token must remain ephemeral and untracked.
 - Deployment and integration verification create AWS resources and validation data and therefore require an authorized AWS account.
 
 ## License

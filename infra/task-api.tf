@@ -28,7 +28,7 @@ resource "aws_lambda_function" "task_api" {
       USER_POOL_ID           = module.identity.user_pool_id
       COGNITO_CLIENT_ID      = module.identity.client_id
       ENVIRONMENT            = var.environment
-      ALLOWED_ORIGINS        = join(",", var.allowed_origins)
+      ALLOWED_ORIGINS        = join(",", local.effective_allowed_origins)
     }
   }
 

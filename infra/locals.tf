@@ -11,6 +11,9 @@ locals {
     DataClassification = "Internal"
   }
 
+  effective_allowed_origins = distinct(concat(var.allowed_origins, [module.frontend_app.branch_origin]))
+  ses_sender_identity_arn   = "arn:${data.aws_partition.current.partition}:ses:${var.aws_region}:${data.aws_caller_identity.current.account_id}:identity/${var.ses_sender_email}"
+
   lambda_capabilities = {
     pre-signup = []
 
@@ -70,7 +73,7 @@ locals {
       {
         sid       = "SendAssignmentEmails"
         actions   = ["ses:SendEmail"]
-        resources = ["*"]
+        resources = [local.ses_sender_identity_arn]
       },
       {
         sid       = "SendFailedStreamRecords"
@@ -107,7 +110,7 @@ locals {
       {
         sid       = "SendStatusEmails"
         actions   = ["ses:SendEmail"]
-        resources = ["*"]
+        resources = [local.ses_sender_identity_arn]
       },
       {
         sid       = "SendFailedStreamRecords"

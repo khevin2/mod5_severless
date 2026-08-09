@@ -62,3 +62,18 @@ output "api_base_url" {
   description = "Base URL for the deployed task API."
   value       = module.api_gateway.base_url
 }
+
+output "amplify_app_id" {
+  description = "Amplify application ID used by the frontend deployment workflow."
+  value       = module.frontend_app.app_id
+}
+
+output "amplify_branch_name" {
+  description = "Amplify production branch used by the frontend deployment workflow."
+  value       = module.frontend_branch.branch_name
+}
+
+output "amplify_frontend_url" {
+  description = "Public URL of the Amplify-hosted frontend."
+  value       = module.frontend_app.branch_origin
+}
