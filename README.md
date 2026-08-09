@@ -137,12 +137,22 @@ The generated `infra/backend.hcl` contains non-secret backend settings and is ig
 
 ### 4. Plan and deploy the application infrastructure
 
-Set the verified SES sender without writing the address to the repository:
+Set the verified SES sender without writing the address to the repository. For the first GitHub connection only, install the [AWS Amplify GitHub App for `eu-north-1`](https://github.com/apps/aws-amplify-eu-north-1/installations/new) for this repository, then generate a GitHub personal access token with only the `admin:repo_hook` scope and provide it interactively:
 
 ```bash
 cd ..
 read -r -p "Verified SES sender: " SES_SENDER_EMAIL
-export TF_VAR_amplify_repository_access_token="$(gh auth token)"
+
+# First repository connection only; do not use `gh auth token` here.
+read -rs -p "One-time Amplify GitHub PAT: " AMPLIFY_GITHUB_PAT
+echo
+export TF_VAR_amplify_repository_access_token="${AMPLIFY_GITHUB_PAT}"
+unset AMPLIFY_GITHUB_PAT
+```
+
+Then initialize, validate, and save a reviewed plan:
+
+```bash
 
 terraform fmt -check -recursive
 terraform init -input=false -backend-config=backend.hcl
@@ -225,7 +235,7 @@ terraform import module.frontend_app.aws_amplify_app.this <existing-app-id>
 terraform import module.frontend_branch.aws_amplify_branch.this <existing-app-id>/main
 ```
 
-The GitHub token is required only when the repository is connected for the first time. Supply it through `TF_VAR_amplify_repository_access_token`; never write it to a `.tfvars` file. After the reviewed Terraform apply, push changes to `main`:
+The personal access token is required only when the repository is connected for the first time. Supply it through `TF_VAR_amplify_repository_access_token`, unset it after the apply, and never write it to a `.tfvars` file. After the reviewed Terraform apply, push changes to `main`:
 
 ```bash
 git push origin main

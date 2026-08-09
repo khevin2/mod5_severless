@@ -83,7 +83,7 @@ variable "amplify_repository_url" {
 }
 
 variable "amplify_repository_access_token" {
-  description = "Ephemeral GitHub token used only when initially connecting the Amplify app; do not store it in tfvars files."
+  description = "Ephemeral GitHub personal access token with admin:repo_hook scope, used only after installing the regional Amplify GitHub App; do not store it in tfvars files."
   type        = string
   sensitive   = true
   default     = null
